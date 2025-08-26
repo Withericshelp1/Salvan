@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salvan Property Managers Adelaide</title>
+<style>
+  /* Reset & base */
+  body, html {
+    margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333;
+    background: #f7f6f2;
+  }
+  a {
+    color: #d2232a; text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 30px; background: #fff; border-bottom: 1px solid #ddd;
+    position: relative;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    font-weight: bold; font-size: 24px; color: #d2232a;
+    flex: 1 1 auto;
+  }
+  nav {
+    flex: 3 1 600px;
+  }
+  nav ul {
+    list-style: none; display: flex; gap: 25px; margin: 0; padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav ul li {
+    font-weight: 600;
+  }
+  nav ul li.home {
+    display: none;
+  }
+  .contact-info {
+    flex: 1 1 250px;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .contact-info a {
+    margin-left: 5px; color: #d2232a;
+  }
+
+  /* Sticky CTA Button */
+  .sticky-cta {
+    position: fixed; bottom: 20px; right: 20px;
+    background: #d2232a; color: white; padding: 15px 20px;
+    border-radius: 30px; font-weight: bold; cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: background 0.3s ease;
+  }
+  .sticky-cta:hover {
+    background: #a71a21;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative; height: 450px;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: white; text-align: center;
+    padding: 0 20px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative; z-index: 1; max-width: 700px;
+  }
+  .hero .cta-buttons {
+    display: flex; gap: 20px; justify-content: center; margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  .hero .cta-buttons button {
+    background: #d2232a; border: none; padding: 12px 25px;
+    color: white; font-weight: bold; border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+    min-width: 140px;
+  }
+  .hero .cta-buttons button:hover {
+    background: #a71a21;
+  }
+  .hero h1 {
+    font-size: 2.8rem; margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 1.2rem; margin-bottom: 10px;
+  }
+  .hero strong {
+    font-size: 1.3rem;
+  }
+
+  /* Lead Form */
+  .lead-form {
+    max-width: 600px; margin: 40px auto; padding: 25px;
+    border: 1px solid #ddd; border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .lead-form h2 {
+    text-align: center; margin-bottom: 20px; font-weight: 700;
+  }
+  .lead-form form {
+    display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;
+  }
+  .lead-form input, .lead-form button {
+    padding: 12px; font-size: 1rem; border-radius: 4px; border: 1px solid #ccc;
+  }
+  .lead-form input[type="text"], .lead-form input[type="email"] {
+    flex: 1 1 200px;
+  }
+  .lead-form button {
+    background: #d2232a; color: white; border: none; cursor: pointer;
+    flex: 0 0 160px;
+    font-weight: 700;
+    transition: background 0.3s ease;
+  }
+  .lead-form button:hover {
+    background: #a71a21;
+  }
+
+  /* Content Section */
+  .content-section {
+    max-width: 900px; margin: 40px auto; padding: 0 20px;
+    background: white; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .content-section p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  .content-section strong {
+    font-weight: 700;
+  }
+
+  /* Image Cards Section */
+  .image-cards {
+    display: flex; justify-content: center; gap: 20px;
+    background: #f0f0eb; padding: 30px 20px;
+    flex-wrap: wrap;
+  }
+  .image-card {
+    flex: 1 1 280px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    text-align: center;
+  }
+  .image-card:hover {
+    transform: translateY(-5px);
+  }
+  .image-card img {
+    width: 100%; height: 180px; object-fit: cover;
+  }
+  .image-card .caption {
+    padding: 10px 15px; font-weight: 600;
+  }
+
+  /* Testimonials Section */
+  #testimonials {
+    max-width: 900px; margin: 50px auto 20px;
+    padding: 0 20px;
+  }
+  .testimonial-cards {
+    display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  }
+  .testimonial {
+    background: white; border-radius: 8px; padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    flex: 1 1 280px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+  .testimonial img {
+    width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+    margin-bottom: 15px;
+  }
+  .testimonial h3 {
+    margin: 0 0 5px; font-size: 1.1rem;
+  }
+  .testimonial .stars {
+    color: #f5a623; margin-bottom: 10px;
+  }
+  .testimonial p {
+    font-size: 0.9rem; margin-bottom: 15px;
+  }
+  .testimonial .author {
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .testimonials-cta {
+    text-align: center; margin: 30px 0 60px;
+  }
+  .testimonials-cta a {
+    background: #d2232a; color: white; padding: 14px 30px;
+    border-radius: 5px; font-weight: bold; display: inline-block;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+  }
+  .testimonials-cta a:hover {
+    background: #a71a21;
+  }
+
+  /* News Section */
+  #news {
+    max-width: 900px; margin: 0 auto 50px;
+    padding: 0 20px;
+  }
+  #news h2 {
+    text-align: center; margin-bottom: 25px; font-weight: 700;
+  }
+  .news-cards {
+    display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  }
+  .news-card {
+    background: white; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    flex: 1 1 280px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .news-card img {
+    width: 100%; height: 160px; object-fit: cover;
+  }
+  .news-card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex; flex-direction: column;
+  }
+  .news-card-content h3 {
+    margin: 0 0 10px; font-size: 1.1rem;
+  }
+  .news-card-content p {
+    flex-grow: 1;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
+  .news-card-content a {
+    font-weight: 700; font-size: 0.9rem;
+    color: #d2232a;
+  }
+  .news-card-content a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer CTA */
+  footer .footer-cta {
+    background: #d2232a; color: white; text-align: center;
+    padding: 30px 10px; font-size: 1.3rem; font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  footer .footer-cta:hover {
+    background: #a71a21;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    nav ul {
+      justify-content: flex-start;
+      gap: 15px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+    }
+    .hero .cta-buttons {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .image-cards, .testimonial-cards, .news-cards {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .lead-form form {
+      flex-direction: column;
+    }
+    .lead-form input, .lead-form button {
+      flex: 1 1 100%;
+    }
+    .contact-info {
+      text-align: left;
+      white-space: normal;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SALVAN</div>
+  <nav>
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#property-management">Property Management</a></li>
+      <li><a href="#rental-properties">Rental Properties</a></li>
+      <li><a href="#properties-for-sale">Properties For Sale</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="contact-info">
+    📞 Speak to Natalie: <a href="tel:0402387660">0402 387 660</a> | 
+    <a href="mailto:office@salvan.com.au">office@salvan.com.au</a>
+  </div>
+</header>
+
+<!-- Sticky CTA Button -->
+<div class="sticky-cta" onclick="window.location.href='#lead-form'">
+  Get Free Appraisal
+</div>
+
+<!-- Hero Section -->
+<section class="hero" aria-label="Hero Section">
+  <div class="hero-content">
+    <div class="cta-buttons">
+      <button onclick="alert('Redirect to Landlord Path')">I’m a Landlord</button>
+      <button onclick="alert('Redirect to Renter Path')">I’m Looking to Rent</button>
+    </div>
+    <h1>Salvan Property Managers Adelaide</h1>
+    <p>Real Estate Agents & Property Management (Adelaide SA).</p>
+    <p><strong>Stress-Free Property Management in Adelaide – Get Your Free Appraisal</strong></p>
+  </div>
+</section>
+
+<!-- Lead Form -->
+<section id="lead-form" class="lead-form" aria-label="Free Appraisal Form">
+  <h2>Get My Free Appraisal</h2>
+  <form onsubmit="alert('Form submitted! (mock)'); return false;">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <input type="text" name="property_address" placeholder="Property Address" required />
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<!-- About / Intro Content -->
+<section id="about" class="content-section" aria-label="About Salvan Property Managers">
+  <p>Investing in ‘bricks and mortar’ is not new to Principal Natalie Salvati.</p>
+  <p>She understands the trials and tribulations associated with using real estate companies, strata managers and large companies looking after rental properties.</p>
+  <p>Seeing the need for a better way to approach the rental real estate market, Natalie takes the frustration and worry from landlords being landlords and lets them be what they really are, real estate investors, wanting a return on their money.</p>
+  <p><strong>Salvan Property Management Adelaide are the Real Estate Agents & Property Managers Adelaide</strong> property owners use to become stress free property investors, tailoring solutions, with a hands-on approach.</p>
+  <p>Tired of being treated like a number, staff you deal with constantly changing every 6 months, poor communication when you actually receive a return phone call and paying for services you don’t use, then talk with Natalie Salvati to find out how easy it is to make the switch to Salvan today and start receiving a personalised service without the worry!</p>
+  <p>If you’re new to rental investments, you don’t have to be a number and endure bad experiences, we’re here to help you from start to finish, finding the right tenant that is suited to your apartment, house, townhouse or unit so you receive consistent income and a better return on your investment.</p>
+  <p>If you have trouble with tenants constantly moving on, leaving you without income for weeks on end, it’s time to make the switch and find out how easy your life can be with professional property managers looking after your Adelaide metropolitan property.</p>
+  <p>As a licensed real estate agent (RLA 276287), Natalie is personally all over every one of the rental properties.</p>
+  <p><em>There is a better way, become a stress free investor today!</em></p>
+</section>
+
+<!-- Image Cards -->
+<section class="image-cards" aria-label="Services">
+  <div class="image-card" onclick="alert('Property Managers clicked')">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="City skyline at night" />
+    <div class="caption">Property Managers</div>
+  </div>
+  <div class="image-card" onclick="alert('Strata Management Adelaide clicked')">
+    <img src="https://images.unsplash.com/photo-1560448204-3a7a1a1a1a1a?auto=format&fit=crop&w=600&q=80" alt="Modern apartment building" />
+    <div class="caption">Strata Management Adelaide</div>
+  </div>
+  <div class="image-card" onclick="alert('Real Estate Agency Adelaide clicked')">
+    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80" alt="For sale sign in front of house" />
+    <div class="caption">Real Estate Agency Adelaide</div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" aria-label="Testimonials">
+  <div class="testimonial-cards">
+    <div class="testimonial">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Josh, Salvan Property Management client" />
+      <div class="stars">★★★★★</div>
+      <h3>Great Service</h3>
+      <p>Natalie Salvati of Salvan Property Management Adelaide has been a faithful Property Manager, Strata Manager and now family friend for many years. Natalie is professional, hardworking and always goes out of her way to go above and beyond. Natalie’s dedication and passion has been greatly appreciated and has taken the stress out of managing multiple properties. I am grateful for Natalie and the work she does for me and look forward to working with her & Salvan Property Management for many more years to come.</p>
+      <div class="author">Josh, Strata Investor</div>
+    </div>
+    <div class="testimonial">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Pat & Carol, tenants" />
+      <div class="stars">★★★★★</div>
+      <h3>Grateful</h3>
+      <p>Salvan Property Management are the best rental property managers in Adelaide we’ve had the pleasure to deal with. Natalie is organised & very efficient. Just one example of many, is when at night, during heavy rain our outside light starting flashing. Natalie happily answered the phone and helped us isolate the light. An electrician arrived within 24 hours to fix the light. We have no hesitation to recommend Natalie & Salvan Property Management, if you’re looking to rent a property in Adelaide.</p>
+      <div class="author">Pat & Carol, Tenants</div>
+    </div>
+    <div class="testimonial">
+      <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Anthony & Bridget, landlords" />
+      <div class="stars">★★★★★</div>
+      <h3>We Appreciate</h3>
+      <p>A good property manager takes the hassle away from being a landlord. We rely on Natalie to take care of our rental and what an excellent job she does. Natalie contacts us quickly when there is something I need to attend to and does her job seamlessly the rest of the time with very little input from me. We have used other real estate managers in the past and so happy we made the switch! We’ll continue to use Salvan due to their superior service, competitive pricing & their passion for looking after our investments.</p>
+      <div class="author">Anthony & Bridget, Landlords</div>
+    </div>
+  </div>
+  <div class="testimonials-cta">
+    <a href="#lead-form">Want results like Josh? Book your free consult.</a>
+  </div>
+</section>
+
+<!-- News Section -->
+<section id="news" aria-label="Recent Adelaide Property News for Landlords & Tenants">
+  <h2>Recent Adelaide Property News for Landlords & Tenants</h2>
+  <div class="news-cards">
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80" alt="Property Investment in Australia" />
+      <div class="news-card-content">
+        <h3>Property Investment in Australia</h3>
+        <p>May 18, 2023<br />Property investment in Australia can be a lucrative and rewarding experience for investors with the right property.</p>
+        <a href="#">Continue reading ›</a>
+      </div>
+    </article>
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="How To Get A Rental Property Anywhere In South Australia" />
+      <div class="news-card-content">
+        <h3>How To Get A Rental Property Anywhere In South Australia</h3>
+        <p>April 25, 2023<br />If you’re looking to make SA your home, secure rental properties in Adelaide by reading this article.</p>
+        <a href="#">Continue reading ›</a>
+      </div>
+    </article>
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1560448204-3a7a1a1a1a1a?auto=format&fit=crop&w=600&q=80" alt="Top Tips to Find the Best Property Managers" />
+      <div class="news-card-content">
+        <h3>Top Tips to Find the Best Property Managers</h3>
+        <p>April 11, 2023<br />Finding the best property managers in Adelaide does not have to be a daunting task if you follow these tips.</p>
+        <a href="#">Continue reading ›</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Footer CTA -->
+<footer>
+  <div class="footer-cta" onclick="window.location.href='#lead-form'">
+    Need help with your rental property? Book a free consult today.
+  </div>
+</footer>
+
+</body>
+</html>
